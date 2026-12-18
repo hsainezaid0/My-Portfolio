@@ -9,7 +9,7 @@ My personal portfolio, presenting my background, skills and projects in software
 - Five pages: Home, About, Skills, Projects and Contact.
 - Responsive layouts with a floating navigation dock on mobile.
 - A terminal-inspired interface with an animated particle background.
-- A 3D Earth on the home page: the continents, servers in 15 cities, traffic between them, and a shield that stops threats. Drag it to turn it. The land outline comes from Natural Earth (public domain).
+- A 3D threat map on the home page: a WebGL Earth crossed by simulated attacks, with a counter for each of the seven types. Drag it to turn it. Coastlines and borders come from Natural Earth, city lights from NASA Earth Observatory / NOAA (see `docs/earth-maps/`).
 - A working terminal on the home page: type `help` to see the commands.
 - An education diagram on the About page, with a path that draws itself as you scroll.
 - A Projects page with illustrated cards, category filters and a preview window for each project.
@@ -24,7 +24,7 @@ My personal portfolio, presenting my background, skills and projects in software
 
 ## Built with
 
-HTML, CSS and vanilla JavaScript, including the Canvas API for the background animation. No framework, package installation or build step is required.
+HTML, CSS and vanilla JavaScript (Canvas and WebGL for the animations), with no framework. A small TypeScript build makes the English and French pages, and the API is TypeScript on Vercel with Postgres.
 
 ## Run locally
 
@@ -35,57 +35,117 @@ git clone https://github.com/hsainezaid0/My-Portfolio.git
 cd My-Portfolio
 ```
 
-Open `index.html` in your browser, or serve the directory with Python 3:
+With Node.js 23.6 or newer:
 
 ```sh
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit [localhost:8000](http://localhost:8000). Stop the server with `Ctrl+C`.
+Then visit [localhost:8650](http://localhost:8650). This builds the site into `dist/` and serves it. Stop the server with `Ctrl+C`.
 
 The contact form uses an external service and requires an internet connection. Submitting it sends a real message to the configured recipient.
+
+### With the admin dashboard and the assistant
+
+The pages in `dist/` work on any static host, but two features need the server code in `api/`:
+
+- **Admin dashboard** (`/admin.html`): an inbox of contact-form messages and a project editor. Edited projects replace the cards written in the HTML on the Projects and home pages.
+- **"Ask about Zaid" assistant**: a chat panel that answers only from this site's content, using a model on Groq.
+
+The server and the dashboard are written in strict TypeScript. Node.js 23.6 or newer runs the `.ts` files directly; only the dashboard's browser code is compiled (`src/admin/admin.ts` → `dist/js/admin.js`).
+
+```sh
+cp .env.example .env
+npm run admin:hash -- "a long password"   # paste the two printed lines into .env
+npm run dev
+```
+
+Then visit [localhost:8650](http://localhost:8650). On your computer the database is a local Postgres (PGlite) kept in `.data/`. Only one program can open it at a time (a lock in `.data/pglite.lock` stops a second server or script, which could damage it); set `GROQ_API_KEY` in `.env` to turn the assistant on.
+
+| Command | What it does |
+| --- | --- |
+| `npm run admin:password` | Sets the admin password: typed hidden, only its scrypt hash is saved in `.env` (`-- --random` creates one for you) |
+| `npm run admin:2fa` | Turns on two-step sign-in and shows a QR code for your authenticator app (`-- --off` turns it off) |
+| `npm run typecheck` | Checks all TypeScript (server, tests and dashboard) in strict mode |
+| `npm test` | Runs the security tests against the running local server (set `ADMIN_TEST_PASSWORD` for the run) |
+| `npm run check:secrets` | Scans every file git would publish for keys, hashes and secrets |
+| `npm run admin:check` | Tells you, on your computer only, whether your admin password or code is the wrong part |
+| `npm run admin:unlock` | Clears the login lock after too many wrong passwords (stop the server first: it refuses to run while the server is on) |
+
+### Keeping secrets out of GitHub
+
+- `.env` (password hash, session secret, API keys) and `.data/` (the local database) are in `.gitignore`. Only `.env.example`, with empty values, is published.
+- The admin password is never stored in plain text, only as a scrypt hash. Set it with `npm run admin:password`.
+- Before every commit, `.githooks/pre-commit` runs `npm run check:secrets` and refuses the commit if a key or secret is found. After cloning, turn it on once with `git config core.hooksPath .githooks`.
+- Online, put the same values in the host's environment settings (for example Vercel → Settings → Environment Variables), never in a file.
+
+To run the security tests without writing the password anywhere (PowerShell):
+
+```powershell
+$env:ADMIN_TEST_PASSWORD = Read-Host "Admin password" -MaskInput; npm test; Remove-Item Env:ADMIN_TEST_PASSWORD
+```
+
+Online, these features need a host that runs the `api/` functions (Vercel, configured by `vercel.json`) instead of GitHub Pages, a Postgres database (`DATABASE_URL`, for example Neon) and the same variables as `.env`. Check the API on a Vercel preview before switching the domain: the `.ts` import paths are made for Node's own TypeScript support. Without the API, the site still works as plain pages: the cards come from the HTML and the assistant button stays hidden.
+
+### Security of the admin
+
+- **No SQL injection:** the database only accepts queries built with the `sql` tag (`api/_lib/sql.ts`), which sends every value as a separate parameter.
+- **Strict input checks:** every request body and id is validated with zod (`api/_lib/schemas.ts`). Unknown fields, wrong types, oversized bodies, `javascript:` links and outside images are refused.
+- **Login:** the password is stored only as a scrypt hash (64 MB of memory per guess, `api/_lib/password.ts`) and compared in constant time. There are 5 tries per 15 minutes per visitor and 50 wrong passwords per hour for the whole site. Older hashes still work; `npm run admin:password` upgrades them.
+- **Two-step sign-in:** with `ADMIN_TOTP_SECRET` set (`npm run admin:2fa`), sign-in also needs the 6-digit code from an authenticator app (RFC 6238). A wrong password and a wrong code get the same answer, and each code works only once.
+- **Closed unless fully protected online:** on Vercel the admin only switches on with a valid password hash, two-step sign-in and a `SESSION_SECRET` of at least 32 characters. If one is missing, the dashboard answers 503 instead of running half-protected.
+- **Not advertised:** the admin page is not listed in `robots.txt`; its `noindex` header keeps search engines away.
+- **Sessions:** a random 256-bit token sits in a `__Host-` cookie that is HttpOnly, Secure and SameSite=Strict, on this computer too. Only its hash is stored, it ends after 8 hours or 30 minutes without use, and signing out deletes it on the server. Each session is tied to the current credentials: changing the password, the two-step key or `SESSION_SECRET` signs out every open session at once.
+- **No cross-site requests:** every API that changes data requires JSON from this site's own origin.
+- **No flooding:** contact messages are limited to 5 per hour per visitor and 100 per day for the whole site; the assistant to 20 questions per hour per visitor and 300 per day.
+- **No script injection:** the dashboard shows all data as text (no `innerHTML`), and `admin.html` has a strict Content-Security-Policy with no framing.
+- **Tests:** `tests/security.test.ts` attacks all of the above, and `tests/totp.test.ts` checks the codes against the RFC 6238 values (46 tests in all).
 
 ## Project structure
 
 ```text
 My-Portfolio/
-├── index.html          # Home and profile overview
-├── about.html          # Background and education
-├── skills.html         # Technologies and learning progress
-├── projects.html       # Project showcase
-├── contact.html        # Contact form and links
-├── style.css           # Shared styles and responsive layouts
-├── features.css        # Styles for the globe, the terminal input and the education diagram
-├── script.js           # Navigation icons and animations
-├── globe.js            # 3D Earth with servers and traffic (home page)
-├── terminal.js         # Terminal commands (home page)
-├── journey.js          # Education diagram (About page)
-├── projects.js         # Project filters and previews (Projects and home pages)
-├── contact.js          # Copy-email button and feedback mode (Contact page)
-├── tilt.js             # Cards that lean towards the mouse
-├── search.js           # Search window (Ctrl+K); its list of pages, projects and actions is at the top of the file
-├── theme-init.js       # Applies the saved theme before the page renders
-├── theme.js            # Light and dark theme controls
-├── translations.js     # French text for every page
-├── language.js         # English / French switch
-├── 404.html            # Page shown for unknown addresses
-├── thanks.html         # Confirmation shown after the contact form
-├── robots.txt          # Instructions for search engines
-├── sitemap.xml         # List of pages for search engines
-├── favicon.svg         # Browser tab icon
-├── epitech pic.jpg     # Profile photo
-├── assets/icons/       # SVG technology and topic icons
-├── assets/projects/    # SVG illustration for each project card
-├── assets/fonts/       # Inter and JetBrains Mono (SIL Open Font License)
-├── CNAME               # Custom domain: zaidhsaine.com
-└── README.md
+├── public/               Files sent to the browser exactly as they are
+│   ├── css/              style.css (shared), features.css (sections), admin.css
+│   ├── js/shared/        Scripts used on every page
+│   ├── js/pages/         Scripts for one page or one section
+│   ├── assets/           Fonts, icons, project pictures, photo and share image
+│   └── admin.html        Admin dashboard page
+├── src/                  Files the build turns into something else
+│   ├── pages/            The pages, written once in English
+│   ├── i18n/seo.ts       Titles and descriptions per page and language
+│   └── admin/            The dashboard's code (TypeScript)
+├── api/                  Server functions: contact, projects, assistant, admin/*
+│   └── _lib/             Database, safe SQL, input checks, login, rate limits
+├── scripts/              Build, local server and checks
+│   └── admin/            Password, two-step sign-in and unlock commands
+├── tests/                Security tests
+├── docs/                 SEO notes and how the Earth maps are made
+└── dist/                 The built site (made by npm run build, not in git)
 ```
+
+| Looking for | Open |
+| --- | --- |
+| The text of a page | `src/pages/` |
+| The French translation | `public/js/shared/translations.js` |
+| The threat-map Earth | `public/js/pages/globe.js` |
+| The home page terminal | `public/js/pages/terminal.js` |
+| Search, theme, languages, assistant | `public/js/shared/` |
+| How the English and French pages are made | `scripts/build-site.ts` |
+| Login and security code | `api/_lib/` |
+
+The files left at the root are there because their tools expect them: `package.json`, `tsconfig.json`, `vercel.json`, `.env.example` and the ignore files. `CNAME` is only used by GitHub Pages.
 
 ## Editing the portfolio
 
-Update the relevant HTML page to change text, projects or links. Shared styling lives in `style.css` and `features.css`, and interactive effects live in `script.js`, `globe.js`, `terminal.js`, `journey.js` and `projects.js`. To add a project, copy one `<li class="project-tile">` block in `projects.html`, give it a new `id`, a `data-category` and a picture in `assets/projects/`, then update the numbers in the filter buttons. The terminal's answers (projects, skills, studies) are written in `terminal.js`: update them when the pages change. Keep navigation and shared asset references consistent across all pages. When you add or change English text, add the matching French text in `translations.js`. After changing a CSS or JavaScript file, update its `?v=` value in each page so browsers load the new version.
+1. Edit the English page in `src/pages/` and add the French text to `public/js/shared/translations.js`. `npm run build:report` lists text that still has no translation.
+2. Run `npm run build:site`, then reload the page. Changes in `public/` show up without a build.
+3. After changing a CSS or JavaScript file, update its `?v=` value in each page so browsers load the new version.
 
-Before publishing, check the pages at desktop and mobile widths, follow local links, and confirm that images load. If adapting the site, update the contact form recipient, the custom domain in `CNAME`, and the `zaidhsaine.com` addresses in the page headers, `contact.html`, `robots.txt` and `sitemap.xml`.
+To add a project, copy one `<li class="project-tile">` block in `src/pages/projects.html`, give it a new `id`, a `data-category` and a picture in `public/assets/projects/`, then update the numbers in the filter buttons. The terminal's answers are written in `terminal.js`: update them when the pages change. See `docs/SEO.md` for the SEO setup.
+
+If you adapt the site, change the contact form recipient in `src/pages/contact.html` and the site address in `src/i18n/seo.ts`.
 
 ## Contact
 

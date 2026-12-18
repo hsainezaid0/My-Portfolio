@@ -20,3 +20,18 @@ Desktop.ini
 !.dev.vars.example
 .wrangler/
 node_modules/
+
+# Local database, dependencies and build output
+.data/
+.vercel/
+
+# Temporary copy of the public site for Netlify Drop (made on demand, not committed)
+netlify-drop/
+
+# The built site (npm run build): generated pages, styles and scripts that Vercel serves
+dist/
+
+# Local only: promo videos, their sources and post drafts
+docs/*.mp4
+docs/promo-source/
+docs/linkedin-post.md

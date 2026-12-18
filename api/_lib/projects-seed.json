@@ -1,0 +1,403 @@
+[
+  {
+    "slug": "snort",
+    "category": "security",
+    "status": "finished",
+    "featured": true,
+    "cover": "assets/projects/snort.svg",
+    "stack": [
+      "Snort",
+      "Linux",
+      "Nmap",
+      "hping3",
+      "TCP/IP"
+    ],
+    "links": [],
+    "text": {
+      "en": {
+        "title": "Snort network intrusion detection",
+        "summary": "Network intrusion detection with Snort, custom rules and traffic analysis in a security lab.",
+        "coverAlt": "Illustration: a network map with one host flagged by a Snort alert",
+        "details": [
+          {
+            "label": "Context",
+            "text": "A cybersecurity training project using Snort for network monitoring."
+          },
+          {
+            "label": "Objective",
+            "text": "Detect suspicious traffic and generate security alerts."
+          },
+          {
+            "label": "What I worked on",
+            "text": "Configuring Snort, writing custom rules and testing them in the lab with Nmap and hping3."
+          },
+          {
+            "label": "Skills involved",
+            "text": "Linux, TCP/IP, detection rules and alert analysis."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Détection d’intrusion réseau avec Snort",
+        "summary": "Détection d’intrusions réseau avec Snort, règles personnalisées et analyse du trafic en laboratoire de sécurité.",
+        "coverAlt": "Illustration : une carte réseau avec un hôte signalé par une alerte Snort",
+        "details": [
+          {
+            "label": "Contexte",
+            "text": "Un projet de formation en cybersécurité utilisant Snort pour surveiller le réseau."
+          },
+          {
+            "label": "Objectif",
+            "text": "Détecter le trafic suspect et générer des alertes de sécurité."
+          },
+          {
+            "label": "Ce que j’ai travaillé",
+            "text": "Configuration de Snort, écriture de règles personnalisées et tests en laboratoire avec Nmap et hping3."
+          },
+          {
+            "label": "Compétences",
+            "text": "Linux, TCP/IP, règles de détection et analyse des alertes."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "hireloop",
+    "category": "web",
+    "status": "live",
+    "featured": false,
+    "cover": "assets/projects/hireloop.svg",
+    "stack": [
+      "Python",
+      "SQLite",
+      "JavaScript",
+      "REST API"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/hsainezaid0/Job-Board-",
+        "label": {
+          "en": "View the code on GitHub",
+          "fr": "Voir le code sur GitHub"
+        }
+      },
+      {
+        "url": "https://job-board-1-m97c.onrender.com/",
+        "label": {
+          "en": "View the live site",
+          "fr": "Voir le site en ligne"
+        }
+      }
+    ],
+    "text": {
+      "en": {
+        "title": "HireLoop job board",
+        "summary": "A full-stack job board where every listing shows its salary up front.",
+        "coverAlt": "Illustration: job cards with salary ranges",
+        "details": [
+          {
+            "label": "Objective",
+            "text": "Make job searching more transparent by showing the salary range, contract type and remote policy on every offer."
+          },
+          {
+            "label": "What I worked on",
+            "text": "A REST API in pure Python (standard library only), a SQLite database with automatic migrations, a vanilla JavaScript single-page app in French and English, and security with hashed passwords (PBKDF2), role-based access and rate limiting. Deployed on Render."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Job board HireLoop",
+        "summary": "Un job board full-stack où chaque offre affiche son salaire dès le départ.",
+        "coverAlt": "Illustration : cartes d'offres avec fourchettes de salaire",
+        "details": [
+          {
+            "label": "Objectif",
+            "text": "Rendre la recherche d'emploi plus transparente en affichant la fourchette de salaire, le type de contrat et la politique de télétravail sur chaque offre."
+          },
+          {
+            "label": "Ce que j’ai travaillé",
+            "text": "Une API REST en Python pur (bibliothèque standard uniquement), une base SQLite avec migrations automatiques, une application JavaScript monopage en français et en anglais, et de la sécurité avec mots de passe hachés (PBKDF2), contrôle d'accès par rôle et limitation de débit. Déployé sur Render."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "smart-parking",
+    "category": "embedded",
+    "status": "finished",
+    "featured": true,
+    "cover": "assets/projects/parking.svg",
+    "stack": [
+      "Arduino Uno",
+      "C/C++",
+      "Ultrasonic sensors",
+      "Servo motor",
+      "LCD I2C"
+    ],
+    "links": [],
+    "text": {
+      "en": {
+        "title": "Smart parking system",
+        "summary": "An Arduino system that detects cars, counts free spaces and opens the entrance barrier on its own.",
+        "coverAlt": "Illustration: a smart parking lot seen from above, with sensors, a barrier and a free-space display",
+        "details": [
+          {
+            "label": "Context",
+            "text": "An embedded systems project to automate a small parking lot."
+          },
+          {
+            "label": "Objective",
+            "text": "Detect vehicles, manage availability and control an automatic barrier."
+          },
+          {
+            "label": "What I worked on",
+            "text": "Arduino programming, ultrasonic sensors, barrier control with a servo and live free-space count on an LCD."
+          },
+          {
+            "label": "Skills involved",
+            "text": "C/C++, sensor integration, electronic circuits and embedded automation."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Parking intelligent",
+        "summary": "Un système Arduino qui détecte les voitures, compte les places libres et ouvre la barrière automatiquement.",
+        "coverAlt": "Illustration : un parking intelligent vu du dessus, avec capteurs, barrière et affichage des places libres",
+        "details": [
+          {
+            "label": "Contexte",
+            "text": "Un projet de systèmes embarqués pour automatiser un petit parking."
+          },
+          {
+            "label": "Objectif",
+            "text": "Détecter les véhicules, gérer la disponibilité et piloter une barrière automatique."
+          },
+          {
+            "label": "Ce que j’ai travaillé",
+            "text": "Programmation Arduino, capteurs à ultrasons, barrière pilotée par servomoteur et affichage des places libres sur écran LCD."
+          },
+          {
+            "label": "Compétences",
+            "text": "C/C++, intégration de capteurs, circuits électroniques et automatisation embarquée."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "portfolio",
+    "category": "web",
+    "status": "live",
+    "featured": true,
+    "cover": "assets/projects/portfolio.svg",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas",
+      "Git"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/hsainezaid0/My-Portfolio",
+        "label": {
+          "en": "View the code on GitHub",
+          "fr": "Voir le code sur GitHub"
+        }
+      }
+    ],
+    "text": {
+      "en": {
+        "title": "This portfolio",
+        "summary": "A site in plain HTML, CSS and JavaScript with a 3D network globe, a working terminal, two languages and two themes.",
+        "coverAlt": "Illustration: a browser window showing a portfolio",
+        "details": [
+          {
+            "label": "Context",
+            "text": "A portfolio started while learning web development at EPITECH."
+          },
+          {
+            "label": "Objective",
+            "text": "Introduce myself, share my skills and document my projects and progress."
+          },
+          {
+            "label": "Skills involved",
+            "text": "Semantic HTML, CSS layout, responsive design, accessibility, Canvas animation and Git version control."
+          },
+          {
+            "label": "Reflection",
+            "text": "Building every effect by hand, without a framework, showed me how the browser really works."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Ce portfolio",
+        "summary": "Un site en HTML, CSS et JavaScript purs, avec un globe réseau 3D, un vrai terminal, deux langues et deux thèmes.",
+        "coverAlt": "Illustration : une fenêtre de navigateur affichant un portfolio",
+        "details": [
+          {
+            "label": "Contexte",
+            "text": "Un portfolio commencé pendant mon apprentissage du développement web à EPITECH."
+          },
+          {
+            "label": "Objectif",
+            "text": "Me présenter, partager mes compétences et documenter mes projets et ma progression."
+          },
+          {
+            "label": "Compétences",
+            "text": "HTML sémantique, mise en page CSS, design adaptatif, accessibilité, animation Canvas et gestion de versions avec Git."
+          },
+          {
+            "label": "Bilan",
+            "text": "Coder chaque effet à la main, sans framework, m’a montré comment le navigateur fonctionne vraiment."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "emsi-hackathon",
+    "category": "apps",
+    "status": "finished",
+    "featured": false,
+    "cover": "assets/projects/hackathon.svg",
+    "stack": [
+      "Hackathon",
+      "App development",
+      "Teamwork"
+    ],
+    "links": [],
+    "text": {
+      "en": {
+        "title": "EMSI hackathon: an everyday app",
+        "summary": "A hackathon app built around a real daily need, from the idea to the main features.",
+        "coverAlt": "Illustration: a phone showing an everyday-life app",
+        "details": [
+          {
+            "label": "Context",
+            "text": "A hackathon at EMSI focused on applications for everyday use."
+          },
+          {
+            "label": "Objective",
+            "text": "Solve a daily need with a practical application."
+          },
+          {
+            "label": "What I worked on",
+            "text": "Finding a useful idea, defining the main features and building around what users need."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Hackathon EMSI : une appli du quotidien",
+        "summary": "Une application de hackathon construite autour d’un vrai besoin quotidien, de l’idée aux fonctionnalités clés.",
+        "coverAlt": "Illustration : un téléphone affichant une appli du quotidien",
+        "details": [
+          {
+            "label": "Contexte",
+            "text": "Un hackathon à l’EMSI sur des applications pour la vie quotidienne."
+          },
+          {
+            "label": "Objectif",
+            "text": "Répondre à un besoin quotidien avec une application pratique."
+          },
+          {
+            "label": "Ce que j’ai travaillé",
+            "text": "Trouver une idée utile, définir les fonctionnalités principales et construire autour des besoins des utilisateurs."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "discord-bot",
+    "category": "apps",
+    "status": "finished",
+    "featured": false,
+    "cover": "assets/projects/discord-bot.svg",
+    "stack": [
+      "Discord",
+      "Bots",
+      "Automation"
+    ],
+    "links": [],
+    "text": {
+      "en": {
+        "title": "Discord bot",
+        "summary": "A bot that makes server life easier with commands and automatic replies.",
+        "coverAlt": "Illustration: a chat window where a bot answers a command",
+        "details": [
+          {
+            "label": "Objective",
+            "text": "Make everyday server interactions easier through useful commands and automated responses."
+          },
+          {
+            "label": "What I worked on",
+            "text": "Command handling, event-driven interactions and integration with a Discord server."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Bot Discord",
+        "summary": "Un bot qui simplifie la vie d’un serveur avec des commandes et des réponses automatiques.",
+        "coverAlt": "Illustration : une fenêtre de discussion où un bot répond à une commande",
+        "details": [
+          {
+            "label": "Objectif",
+            "text": "Faciliter les échanges sur un serveur grâce à des commandes utiles et des réponses automatiques."
+          },
+          {
+            "label": "Ce que j’ai travaillé",
+            "text": "Gestion des commandes, interactions événementielles et intégration à un serveur Discord."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "game-2d",
+    "category": "apps",
+    "status": "in_progress",
+    "featured": false,
+    "cover": "assets/projects/game2d.svg",
+    "stack": [
+      "Java",
+      "Game development",
+      "2D"
+    ],
+    "links": [],
+    "text": {
+      "en": {
+        "title": "2D game in Java",
+        "summary": "A 2D game built in Java, currently in progress.",
+        "coverAlt": "Illustration: a 2D platformer level with a player and coins",
+        "details": [
+          {
+            "label": "Objective",
+            "text": "Build a playable 2D game in Java, from the game loop and the controls to the levels."
+          },
+          {
+            "label": "Status",
+            "text": "In progress. I'm still building it and will add more details as it grows."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Jeu 2D en Java",
+        "summary": "Un jeu 2D réalisé en Java, actuellement en cours.",
+        "coverAlt": "Illustration : un niveau de plateforme 2D avec un joueur et des pièces",
+        "details": [
+          {
+            "label": "Objectif",
+            "text": "Réaliser un jeu 2D jouable en Java, de la boucle de jeu et des contrôles jusqu'aux niveaux."
+          },
+          {
+            "label": "Statut",
+            "text": "En cours. Je continue de le développer et j'ajouterai des détails au fil de l'avancement."
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+# Never uploaded to Vercel. Secrets live in the Vercel project settings
+# (Settings > Environment Variables), never in files.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.data/
+node_modules/
+netlify-drop/
+.vercel/
+*.log
+
+# Local development server only (npm run dev). Online, pages are plain files and
+# the api/ folder runs as Vercel functions.
+scripts/dev-server.ts
+dist/
+
+# Promo video: kept locally, not uploaded with the site
+docs/*.mp4

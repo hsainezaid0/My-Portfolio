@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | Zaid Hsaine</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="js/shared/theme-init.js?v=controls-1"></script>
+    <link rel="stylesheet" href="css/style.css?v=soft-2" />
+    <link rel="stylesheet" href="css/admin.css?v=grey-1" />
+    <script type="module" src="js/admin.js?v=inbox-2"></script>
+</head>
+
+<body class="admin-page">
+    <header class="admin-top">
+        <a class="admin-brand" href="index.html"><span aria-hidden="true">~/</span>admin</a>
+        <nav class="admin-tabs" aria-label="Dashboard sections" hidden>
+            <button type="button" data-view="inbox" aria-current="page">Inbox <span class="admin-badge" data-unread hidden></span></button>
+            <button type="button" data-view="projects">Projects</button>
+        </nav>
+        <div class="admin-top-actions">
+            <a href="index.html">View site ↗</a>
+            <button type="button" class="admin-ghost" data-signout hidden>Sign out</button>
+        </div>
+    </header>
+
+    <main class="admin-main" id="main">
+        <p class="admin-status" role="status" aria-live="polite"></p>
+
+        <section class="admin-login" data-panel="login" hidden aria-labelledby="login-title">
+            <p class="admin-kicker">$ sudo login</p>
+            <h1 id="login-title">Owner sign-in</h1>
+            <p class="admin-muted" data-not-configured hidden>The admin is turned off: set ADMIN_PASSWORD_HASH and SESSION_SECRET (see .env.example).</p>
+            <form class="admin-form" data-login>
+                <label for="admin-password">Password</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="200" />
+                <div class="admin-code" data-code-field hidden>
+                    <label for="admin-code">6-digit code from your authenticator app</label>
+                    <input id="admin-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" />
+                </div>
+                <button type="submit" class="admin-primary">Sign in</button>
+            </form>
+        </section>
+
+        <section data-panel="inbox" hidden aria-labelledby="inbox-title">
+            <div class="admin-head">
+                <h1 id="inbox-title">Inbox</h1>
+                <button type="button" class="admin-ghost" data-refresh>Refresh</button>
+            </div>
+            <div class="admin-inbox">
+                <div class="admin-inbox-list">
+                    <div class="admin-filter" role="group" aria-label="Show messages">
+                        <button type="button" data-inbox-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
+                        <button type="button" data-inbox-filter="unread" aria-pressed="false">Unread <span data-count="unread"></span></button>
+                        <button type="button" data-inbox-filter="read" aria-pressed="false">Read <span data-count="read"></span></button>
+                    </div>
+                    <ul class="admin-list" data-messages aria-label="Messages"></ul>
+                </div>
+                <article class="admin-card admin-message" data-message aria-live="polite">
+                    <p class="admin-muted">Choose a message to read it.</p>
+                </article>
+            </div>
+        </section>
+
+        <section data-panel="projects" hidden aria-labelledby="projects-title">
+            <div class="admin-head">
+                <h1 id="projects-title">Projects</h1>
+                <button type="button" class="admin-primary" data-new-project>New project</button>
+            </div>
+            <p class="admin-muted">The order here is the order on the site. Hidden projects stay in the editor only; featured ones also appear on the home page (the first three).</p>
+            <ol class="admin-projects" data-projects></ol>
+        </section>
+
+        <section data-panel="editor" hidden aria-labelledby="editor-title">
+            <div class="admin-head">
+                <h1 id="editor-title">Edit project</h1>
+                <button type="button" class="admin-ghost" data-close-editor>← Back to projects</button>
+            </div>
+            <form class="admin-form admin-editor" data-editor novalidate>
+                <fieldset>
+                    <legend>Card</legend>
+                    <div class="admin-grid">
+                        <label>Slug (address: projects.html#slug)<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="60" /></label>
+                        <label>Category
+                            <select name="category">
+                                <option value="security">Security</option>
+                                <option value="web">Web</option>
+                                <option value="embedded">Embedded</option>
+                                <option value="apps">Apps</option>
+                            </select>
+                        </label>
+                        <label>Status
+                            <select name="status">
+                                <option value="finished">Finished</option>
+                                <option value="in_progress">In progress</option>
+                                <option value="live">Live</option>
+                            </select>
+                        </label>
+                        <label>Cover image (inside assets/)<input name="cover" placeholder="assets/projects/snort.svg" maxlength="200" /></label>
+                    </div>
+                    <label>Technologies (comma separated; the card shows the first three)<input name="stack" maxlength="400" /></label>
+                    <div class="admin-checks">
+                        <label><input type="checkbox" name="published" /> Published on the site</label>
+                        <label><input type="checkbox" name="featured" /> Featured on the home page</label>
+                    </div>
+                </fieldset>
+
+                <div class="admin-languages">
+                    <fieldset data-lang="en">
+                        <legend>English</legend>
+                        <label>Title<input name="title" required maxlength="120" /></label>
+                        <label>Summary<textarea name="summary" rows="3" required maxlength="400"></textarea></label>
+                        <label>Cover description (for screen readers)<input name="coverAlt" maxlength="300" /></label>
+                        <div class="admin-rows" data-details></div>
+                        <button type="button" class="admin-ghost" data-add-detail>+ Add a detail</button>
+                    </fieldset>
+                    <fieldset data-lang="fr">
+                        <legend>Français</legend>
+                        <label>Titre<input name="title" required maxlength="120" /></label>
+                        <label>Résumé<textarea name="summary" rows="3" required maxlength="400"></textarea></label>
+                        <label>Description de l'image<input name="coverAlt" maxlength="300" /></label>
+                        <div class="admin-rows" data-details></div>
+                        <button type="button" class="admin-ghost" data-add-detail>+ Ajouter un détail</button>
+                    </fieldset>
+                </div>
+
+                <fieldset>
+                    <legend>Links (buttons in the preview)</legend>
+                    <div class="admin-rows" data-links></div>
+                    <button type="button" class="admin-ghost" data-add-link>+ Add a link</button>
+                </fieldset>
+
+                <div class="admin-actions">
+                    <button type="submit" class="admin-primary">Save</button>
+                    <button type="button" class="admin-danger" data-delete-project>Delete project</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

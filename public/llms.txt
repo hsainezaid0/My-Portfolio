@@ -1,0 +1,19 @@
+# Zaid Hsaine
+
+> Portfolio of Zaid Hsaine, a computer science student at EMSI (Fes, Morocco) on exchange at EPITECH Paris, focused on cybersecurity and software development. He is looking for a cybersecurity alternance (work-study) starting in 2027. The site is available in English and French.
+
+## Pages
+
+- [Home](https://zaidhsaine.com/en/): who Zaid is, featured projects and what he is looking for
+- [About](https://zaidhsaine.com/en/about.html): education, background and CV
+- [Skills](https://zaidhsaine.com/en/skills.html): network security, intrusion detection with Snort, Python, C, Linux, Git, HTML and CSS
+- [Projects](https://zaidhsaine.com/en/projects.html): a Snort intrusion detection lab, the HireLoop job board, Arduino smart parking, a hackathon app, a Discord bot and a Java 2D game
+- [Contact](https://zaidhsaine.com/en/contact.html): message form, email, LinkedIn, GitHub and online CV
+
+## French version
+
+- [Accueil](https://zaidhsaine.com/fr/)
+- [À propos](https://zaidhsaine.com/fr/about.html)
+- [Compétences](https://zaidhsaine.com/fr/skills.html)
+- [Projets](https://zaidhsaine.com/fr/projects.html)
+- [Contact](https://zaidhsaine.com/fr/contact.html)

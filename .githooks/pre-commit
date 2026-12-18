@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses the commit if a key, password hash or secret is about to be committed.
+npm run --silent check:secrets
